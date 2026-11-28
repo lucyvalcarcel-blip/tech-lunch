@@ -12,6 +12,8 @@ return new class extends Migration
     public function up(): void
     {
 
+// 
+
     // --- lucy - 2  cree la tabla de zonas para poder tener un listado de zonas y poder asignarlas a los pedidos, ya que en la tabla de pedidos no se puede poner un campo de texto para la zona, ya que se tiene que seleccionar de un listado de zonas predefinidas. --- lucy
         Schema::create('zonas', function (Blueprint $table) {
             $table->id();

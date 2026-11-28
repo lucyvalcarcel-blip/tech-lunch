@@ -101,3 +101,4 @@ class CategoriaController extends Controller
         ->with('exito', 'Categoría desactivada correctamente.');
     }
 }
+// 
