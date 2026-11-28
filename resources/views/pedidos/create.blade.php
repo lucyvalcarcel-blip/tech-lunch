@@ -35,6 +35,7 @@
                              old() recuerda lo elegido si la validación falla --}}
                         <div class="row g-3 mb-3">
                             <div class="col-md-6">
+                                 {{-- .opcion: toda la tarjeta es clickeable y se resalta si está elegida --}}
                                 <label class="opcion">
                                     <input type="radio" name="tipo_entrega" value="recojo"
                                            @checked(old('tipo_entrega', 'recojo') === 'recojo')>
@@ -62,6 +63,7 @@
                             {{-- Zona: lista que viene de la tabla "zonas" (ZonaSeeder). Se envía el id --}}
                             <div class="col-md-6">
                                 <label for="zona_id" class="form-label">Zona</label>
+                                  {{-- Se envía el ID de la zona, no el nombre --}}
                                 <select id="zona_id" name="zona_id" class="form-select @error('zona_id') is-invalid @enderror">
                                     <option value="">[ Seleccione ]</option>
                                     @foreach ($zonas as $zona)
@@ -343,7 +345,7 @@
         // Las validaciones y el total real los hace Laravel (store).
         // ============================================================
 
-        // Valores que vienen de PHP (constantes del modelo Pedido)
+        // Valores que vienen de PHP (constantes del modelo Pedido)    Blade pasa valores de PHP a JavaScript
         const subtotal = {{ $total }};
         const descuento = {{ $descuento }};   // (Gabriel) 0 si no hay cupón
         const costoDelivery = {{ \App\Models\Pedido::COSTO_DELIVERY }};
@@ -354,10 +356,13 @@
         // Muestra u oculta los campos del delivery, suma el costo
         // y escribe el mensaje del tiempo límite
         function actualizarEntrega() {
+             // ¿Qué radio está marcado? true si es delivery
             const esDelivery = document.querySelector('input[name="tipo_entrega"]:checked').value === 'delivery';
-
+             // Muestra u oculta los campos de delivery
             document.getElementById('camposDelivery').style.display = esDelivery ? 'flex' : 'none';
+            // Muestra u oculta la fila "Delivery S/ 2.00" (necesita 'important' por la clase d-flex)
             document.getElementById('filaDelivery').style.setProperty('display', esDelivery ? 'flex' : 'none', 'important');
+              // Total en pantalla = subtotal + 2.00 si es delivery
             document.getElementById('totalPagar').innerText = 'S/ ' + (subtotal - descuento + (esDelivery ? costoDelivery : 0)).toFixed(2);
 
             // Recojo: se espera hasta la hora de cierre del cafetín

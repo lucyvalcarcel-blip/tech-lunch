@@ -92,8 +92,11 @@ class CategoriaController extends Controller
      */
     public function destroy(Categoria $categoria)
     {
+
+            // NO borra la fila: solo la marca como inactiva (eliminación lógica)
          $categoria->update(['estado' => false]);
 
+            // Regresa a la lista con el mensaje verde del layout admin
     return redirect()->route('admin.categorias.index')
         ->with('exito', 'Categoría desactivada correctamente.');
     }

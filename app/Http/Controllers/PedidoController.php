@@ -34,6 +34,8 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
     $productos = Producto::with('ofertaVigente')->whereIn('id', array_keys($carrito))->get();
     $total = $productos->sum(fn ($producto) => $producto->precioFinal() * $carrito[$producto->id]);
 
+
+    // NUEVO: solo las zonas que se atienden, ordenadas por nombre (para el <select>)
     $zonas = Zona::activas()->orderBy('nombre')->get();
 
     // (Gabriel) Cupón: solo para MOSTRAR el descuento antes de pagar.
@@ -211,6 +213,7 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
             $pedido->detalles()->create([
                 'producto_id'     => $producto->id,
                 'cantidad'        => $cantidad,
+                // 
                 'precio_unitario' => $producto->precioFinal(),               // (Ingrid) precio pagado
                 'subtotal'        => $producto->precioFinal() * $cantidad,   // (Ingrid)
             ]);
@@ -257,17 +260,13 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
         return $suma % 10 === 0;
     }
 
-
-
-
-
     public function show(Pedido $pedido)
 {
-    abort_if($pedido->user_id !== auth()->id(), 403);
+    abort_if($pedido->user_id !== auth()->id(), 403);  // 1. revisar: ¿es tu pedido?
 
-    $pedido->load('detalles.producto' , 'zona', 'cupon');   // (Gabriel) + cupon
+    $pedido->load('detalles.producto' , 'zona', 'cupon');   // (Gabriel) + cupon   // 2. buscar datos en la BD
 
-    return view('pedidos.show', compact('pedido'));
+    return view('pedidos.show', compact('pedido')); // 3. mandar los datos a la vista
 }
 
     /**

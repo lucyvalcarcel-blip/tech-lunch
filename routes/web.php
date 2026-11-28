@@ -35,10 +35,13 @@ Route::delete('/carrito/{producto}', [CarritoController::class, 'destroy'])->nam
 // ===== Cliente con sesión iniciada =====
 Route::middleware('auth')->group(function () {
     Route::view('/perfil', 'perfil')->name('perfil');
+        
 
+    // que conecta la URL con el método del controlador:
     Route::resource('pedidos', PedidoController::class)
         ->only(['index', 'create', 'store', 'show']);
 });
+
 
 // ===== Panel del administrador =====
 // Solo usuarios con sesión y rol administrador (auth + spatie role)
@@ -49,7 +52,7 @@ Route::middleware(['auth', 'role:administrador'])
 
         // CRUD de Categorías (Lucy)
         Route::resource('categorias', CategoriaController::class)
-            ->except(['show']);
+            ->except(['show']);  // 1. le quitamos destroy - lucy
 
         // CRUD de Productos (Fabrizio)
         Route::resource('productos', ProductoController::class)
