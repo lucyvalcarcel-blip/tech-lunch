@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Categoria;
-use App\Models\Oferta;      // (Ingrid)
+use App\Models\Oferta;      
 use App\Models\Producto;
 use Illuminate\View\View;
 
