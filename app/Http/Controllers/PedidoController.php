@@ -126,6 +126,13 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
             'cvv'              => 'CVV',
         ]);
 
+
+    // (Lucy) Si el cafetín ya cerró, no se aceptan pedidos para hoy
+    if (now()->gt(today()->setTimeFromTimeString(Pedido::HORA_CIERRE))) {
+        return back()->withInput($request->except('numero_tarjeta', 'cvv'))
+            ->with('error', 'El cafetín ya cerró (5:00 p. m.). Haz tu pedido mañana.');
+    }
+
    // ===== 2. REVISAR CARRITO =====
     $carrito = session('carrito', []);
     if (empty($carrito)) {
