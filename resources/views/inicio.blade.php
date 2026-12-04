@@ -71,9 +71,13 @@
                     <div class="col-md-4 col-lg-3">
                         <div class="tarjeta tarjeta-hover h-100">
                             <div class="producto-img {{ $oferta->producto->categoria->clase_imagen }}">
+                                @if ($oferta->producto->imagen)
+                                    <img src="{{ asset('images/productos/' . $oferta->producto->imagen) }}" alt="{{ $oferta->producto->nombre }}" class="w-100 h-100 object-fit-cover position-relative">
+                                @else
+                                    <i class="bi {{ $oferta->producto->categoria->icono }}"></i>
+                                @endif
                                 {{-- Insignia con el tipo: Descuento, Oferta del día o Combo --}}
-                                <span class="insignia insignia-oferta position-absolute top-0 start-0 m-3">{{ $oferta->tipo }}</span>
-                                <i class="bi {{ $oferta->producto->categoria->icono }}"></i>
+                                <span class="insignia insignia-oferta position-absolute top-0 start-0 m-3" style="z-index: 2">{{ $oferta->tipo }}</span>
                             </div>
                             <div class="p-4">
                                 <h3 class="h5 mb-1">{{ $oferta->producto->nombre }}</h3>
@@ -101,8 +105,12 @@
                 <div class="col-md-4 col-lg-3">
                     <div class="tarjeta tarjeta-hover h-100">
                         <div class="producto-img {{ $producto->categoria->clase_imagen }}">
-                            <span class="insignia insignia-oferta position-absolute top-0 start-0 m-3">{{ $producto->categoria->nombre }}</span>
-                            <i class="bi {{ $producto->categoria->icono }}"></i>
+                            @if ($producto->imagen)
+                                <img src="{{ asset('images/productos/' . $producto->imagen) }}" alt="{{ $producto->nombre }}" class="w-100 h-100 object-fit-cover position-relative">
+                            @else
+                                <i class="bi {{ $producto->categoria->icono }}"></i>
+                            @endif
+                            <span class="insignia insignia-oferta position-absolute top-0 start-0 m-3" style="z-index: 2">{{ $producto->categoria->nombre }}</span>
                         </div>
                         <div class="p-4">
                             <h3 class="h5 mb-1">{{ $producto->nombre }}</h3>

@@ -30,7 +30,7 @@
                                 <div class="producto-img {{ $categoria->clase_imagen }}">
                                     {{-- (Fabrizio) Foto si tiene; si no, el ícono de la categoría --}}
                                     @if ($producto->imagen)
-                                        <img src="{{ asset('storage/' . $producto->imagen) }}" alt="{{ $producto->nombre }}" class="w-100 h-100 object-fit-cover">
+                                        <img src="{{ asset('images/productos/' . $producto->imagen) }}" alt="{{ $producto->nombre }}" class="w-100 h-100 object-fit-cover position-relative">
                                     @else
                                         <i class="bi {{ $categoria->icono }}"></i>
                                     @endif

@@ -25,7 +25,11 @@
                         @foreach ($items as $item)
                             <div class="d-flex align-items-center gap-3 p-3 {{ $loop->last ? '' : 'border-bottom' }} flex-wrap">
                                 <div class="producto-img producto-mini {{ $item['producto']->categoria->clase_imagen }}">
-                                    <i class="bi {{ $item['producto']->categoria->icono }}"></i>
+                                    @if ($item['producto']->imagen)
+                                        <img src="{{ asset('images/productos/' . $item['producto']->imagen) }}" alt="{{ $item['producto']->nombre }}" class="w-100 h-100 object-fit-cover position-relative">
+                                    @else
+                                        <i class="bi {{ $item['producto']->categoria->icono }}"></i>
+                                    @endif
                                 </div>
 
                                 <div class="flex-grow-1">
