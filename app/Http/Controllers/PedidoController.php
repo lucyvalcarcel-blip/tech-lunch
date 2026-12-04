@@ -36,7 +36,7 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
 
 
     // NUEVO: solo las zonas que se atienden, ordenadas por nombre (para el <select>)
-    $zonas = Zona::activas()->orderBy('nombre')->get();
+    $zonas = Zona::activas()->orderBy('nombre')->get(); // (Lucy) para que el cliente pueda elegir la zona de delivery
 
     // (Gabriel) Cupón: solo para MOSTRAR el descuento antes de pagar.
     // La validación definitiva se repite en store(), al pagar.
@@ -258,14 +258,15 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
 
 
     // Algoritmo de Luhn: valida que el número de tarjeta sea matemáticamente posible
+
     private function luhnValido(string $numero): bool
-    {
+    {//todo lo que no es digito lo remplaza por nada y se queda solo con los digitos
         $digitos = preg_replace('/\D/', '', $numero);
 
         if (strlen($digitos) !== 16) {
             return false;
         }
-
+//
         $suma = 0;
         foreach (str_split(strrev($digitos)) as $posicion => $digito) {
             $digito = (int) $digito;

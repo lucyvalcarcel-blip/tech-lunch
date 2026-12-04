@@ -5,7 +5,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-// 
+// reglas.
 
 // Todas las columnas que se llenan con Pedido::create() en store()
 #[Fillable(['codigo', 'user_id', 'celular', 'tipo_entrega', 'zona_id', 'aula', 'referencia',
@@ -16,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Pedido extends Model
 {
 
-
+//constantes de negocio del pedido, para que no se repitan en varios lugares y se pueda cambiar en un solo lugar.
     // Reglas del delivery (un solo lugar para cambiarlas)
     public const COSTO_DELIVERY = 2.00;    // lo que se suma si es delivery
     public const MINUTOS_LIMITE = 10;         // tolerancia: hora elegida + 10 min

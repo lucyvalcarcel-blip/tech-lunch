@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
             ProductoSeeder::class,
             OfertaSeeder::class,
             CuponSeeder::class,
-            ZonaSeeder::class,
+            ZonaSeeder::class,  //  agregamos el seeder de zonas para que se ejecute al correr php artisan db:seed
             RolSeeder::class,
             UsuarioSeeder::class,
         ]);

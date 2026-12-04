@@ -1,11 +1,11 @@
-{{-- ============================================================
+{{-- 
      CONFIRMAR PEDIDO (pedidos/create)
      El cliente elige: 1) tipo de entrega y 2) método de pago.
      A la derecha ve el resumen y confirma.
      Datos que llegan del controlador (PedidoController@create):
        $productos, $carrito, $total, $zonas
        (Gabriel) $cupon, $descuento, $errorCupon
-     ============================================================ --}}
+ --}}
 <x-layout>
     <x-slot:titulo>Confirmar pedido</x-slot>
 
@@ -430,3 +430,4 @@
         formatearTarjeta();
     </script>
 </x-layout>
+//

@@ -39,3 +39,4 @@ class Zona extends Model
         $consulta->where('estado', true);
     }
 }
+//
