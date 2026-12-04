@@ -15,6 +15,13 @@
 
     <div class="container py-4">
         @foreach ($categorias as $categoria)
+            <section class="mb-5">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <span class="icono-circulo {{ $categoria->clase_imagen }}" style="width:46px;height:46px;font-size:1.2rem">
+                        <i class="bi {{ $categoria->icono }}"></i>
+                    </span>
+                    <h2 class="h4 mb-0">{{ $categoria->nombre }}</h2>
+                </div>
 
                 <div class="row g-4">
                     @forelse ($categoria->productos as $producto)
