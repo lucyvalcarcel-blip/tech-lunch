@@ -30,8 +30,15 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
         return redirect()->route('menu')->with('error', 'Tu carrito está vacío.');
     }
 
-    // (Ingrid) Se carga la oferta de hoy de cada producto y se usa precioFinal()
-    $productos = Producto::with('ofertaVigente')->whereIn('id', array_keys($carrito))->get();
+    // (Ingrid) Se carga la oferta de hoy de cada producto
+    // (Lucy) Solo productos ACTIVOS: si el admin desactivó uno, no se vende
+    $productos = Producto::activos()->with('ofertaVigente')->whereIn('id', array_keys($carrito))->get();
+
+    // Si llegan menos productos que los del carrito, alguno ya no está disponible
+    if ($productos->count() !== count($carrito)) {
+        return back()->withInput($request->except('numero_tarjeta', 'cvv'))
+            ->with('error', 'Un producto de tu carrito ya no está disponible. Revisa tu carrito.');
+    }
     $total = $productos->sum(fn ($producto) => $producto->precioFinal() * $carrito[$producto->id]);
 
 
