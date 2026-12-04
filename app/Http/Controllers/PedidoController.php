@@ -87,7 +87,9 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
             'celular'          => 'required|digits:9',
             'metodo_pago'      => 'required|in:yape,plin,debito,credito',
             // Yape o Plin
-            'numero_operacion' => 'required_if:metodo_pago,yape,plin|nullable|string|max:20',
+              // (Lucy) Solo números y no puede repetirse en otro pedido (evita pagar una vez y pedir varias)
+            'numero_operacion' => ['required_if:metodo_pago,yape,plin', 'nullable', 'digits_between:6,12',
+                                   Rule::unique('pedidos', 'numero_operacion')],
             // Tarjeta
             'titular'          => 'required_if:metodo_pago,debito,credito|nullable|string|max:60',
             'numero_tarjeta'   => ['required_if:metodo_pago,debito,credito', 'nullable',
