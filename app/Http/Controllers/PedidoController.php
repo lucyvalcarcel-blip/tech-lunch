@@ -74,7 +74,15 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
             'referencia'       => 'nullable|string|max:100',
              // Hora: obligatoria SOLO si es delivery, y debe ser una de las claves de HORAS
             'hora'             => ['required_if:tipo_entrega,delivery', 'nullable',
-                                   Rule::in(array_keys(Pedido::HORAS))],
+                                   Rule::in(array_keys(Pedido::HORAS)),
+                                   // (Lucy) Mínimo 15 minutos de anticipación para preparar el pedido
+                                   function ($atributo, $valor, $fallar) {
+                                       if (today()->setTimeFromTimeString($valor)->lt(now()->addMinutes(15))) {
+                                           $fallar('Esa hora ya pasó o está muy cerca. Elige una hora posterior.');
+                                       }
+                                   }],
+
+                                
             // Pago
             'celular'          => 'required|digits:9',
             'metodo_pago'      => 'required|in:yape,plin,debito,credito',
