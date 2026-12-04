@@ -62,4 +62,15 @@ class Producto extends Model
     {
         $consulta->where('destacado', true);
     }
+
+    public function urlImagen(): ?string
+    {
+        if (! $this->imagen) {
+            return null;
+        }
+
+        return str_starts_with($this->imagen, 'productos/')
+            ? asset('storage/' . $this->imagen)
+            : asset('images/productos/' . $this->imagen);
+    }
 }
