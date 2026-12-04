@@ -91,14 +91,18 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
 
                                 
             // Pago
-            'celular'          => 'required|digits:9',
+            // (Lucy) Celular peruano: 9 dígitos y empieza con 9
+            'celular'          => ['required', 'regex:/^9\d{8}$/'],            
             'metodo_pago'      => 'required|in:yape,plin,debito,credito',
+                          
             // Yape o Plin
               // (Lucy) Solo números y no puede repetirse en otro pedido (evita pagar una vez y pedir varias)
             'numero_operacion' => ['required_if:metodo_pago,yape,plin', 'nullable', 'digits_between:6,12',
                                    Rule::unique('pedidos', 'numero_operacion')],
             // Tarjeta
-            'titular'          => 'required_if:metodo_pago,debito,credito|nullable|string|max:60',
+                        // (Lucy) Solo letras (con tildes y ñ) y espacios
+            'titular'          => ['required_if:metodo_pago,debito,credito', 'nullable', 'max:60',
+                                   'regex:/^[\pL\s]+$/u'],
             'numero_tarjeta'   => ['required_if:metodo_pago,debito,credito', 'nullable',
                 function ($atributo, $valor, $fallar) {
                     $digitos = preg_replace('/\D/', '', $valor);
@@ -126,7 +130,15 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
             'cuotas'           => 'required_if:metodo_pago,credito|nullable|integer|in:1,3,6',
             // (Gabriel) Cupón (opcional)
             'cupon'            => 'nullable|string|max:20',
-        ], [], [
+            
+            ], [
+            // (Lucy) Mensajes propios para las expresiones regulares
+            'celular.regex' => 'El celular debe tener 9 dígitos y empezar con 9.',
+            'titular.regex' => 'El nombre del titular solo puede tener letras y espacios.',
+        ], [
+
+
+
             'zona_id'          => 'zona',
             'hora'             => 'hora de entrega',
             'metodo_pago'      => 'método de pago',

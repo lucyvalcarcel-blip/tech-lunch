@@ -197,7 +197,7 @@
                                     <label for="numero_tarjeta" class="form-label">Número de tarjeta</label>
                                     <div class="input-group">
                                         <input type="text" id="numero_tarjeta" name="numero_tarjeta" maxlength="19" inputmode="numeric"
-                                               value="{{ old('numero_tarjeta') }}" placeholder="0000 0000 0000 0000"
+                                               value="" placeholder="0000 0000 0000 0000"   {{-- (Lucy) por seguridad, el número no se vuelve a mostrar --}}
                                                class="form-control @error('numero_tarjeta') is-invalid @enderror">
                                         <span id="marca" class="input-group-text fw-semibold" style="min-width:120px">—</span>
                                         @error('numero_tarjeta')
