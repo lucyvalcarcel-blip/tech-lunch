@@ -36,6 +36,8 @@
                             <td>{{ $categoria->descripcion ?? '—' }}</td>
                             <td class="text-center">{{ $categoria->productos_count }}</td>
                             <td>
+
+                                {{-- Botón Desactivar: solo aparece si la categoría está activa --}}
                                 @if ($categoria->estado)
                                     <span class="insignia insignia-stock">Activa</span>
                                 @else
@@ -52,6 +54,8 @@
                                     <form action="{{ route('admin.categorias.destroy', $categoria) }}" method="POST" class="d-inline"
                                           onsubmit="return confirm('¿Desactivar esta categoría? Dejará de mostrarse en la tienda.')">
                                           @csrf
+
+                                           {{-- HTML solo envía POST; esto le dice a Laravel que es DELETE --}} paso 3
                                           @method('DELETE')
                                           <button type="submit" class="btn btn-outline-danger btn-icono" title="Desactivar" aria-label="Desactivar">
                                           <i class="bi bi-slash-circle"></i>

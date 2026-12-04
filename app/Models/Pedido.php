@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 
+
+// Todas las columnas que se llenan con Pedido::create() en store()
 #[Fillable(['codigo', 'user_id', 'celular', 'tipo_entrega', 'zona_id', 'aula', 'referencia',
     'hora_entrega', 'limite_entrega', 'costo_delivery', 'cupon_id', 'descuento', 'metodo_pago', 'numero_operacion',
     'tarjeta_marca', 'tarjeta_ultimos4', 'cuotas', 'total', 'estado'])]   // (Gabriel) + cupon_id, descuento
@@ -16,11 +18,11 @@ class Pedido extends Model
 
 
     // Reglas del delivery (un solo lugar para cambiarlas)
-    public const COSTO_DELIVERY = 2.00;
-    public const MINUTOS_LIMITE = 10;
+    public const COSTO_DELIVERY = 2.00;    // lo que se suma si es delivery
+    public const MINUTOS_LIMITE = 10;         // tolerancia: hora elegida + 10 min
     public const HORA_CIERRE = '17:00';
-    public const HORAS = [
-        '12:00' => '12:00 p. m.',
+    public const HORAS = [            // horas que el cliente puede elegir
+        '12:00' => '12:00 p. m.',             // valor que se envía => texto que se ve
         '12:30' => '12:30 p. m.',
         '13:00' => '1:00 p. m.',
         '13:30' => '1:30 p. m.',
@@ -51,25 +53,28 @@ class Pedido extends Model
     protected function casts(): array
     {
         return ['total' => 'decimal:2',
+                 // Dinero con 2 decimales
                  'costo_delivery' => 'decimal:2',
                  'descuento' => 'decimal:2',          // (Gabriel)
+
+                 // Llegan como fecha (Carbon): se puede usar ->format('g:i a')
                  'hora_entrega' => 'datetime',
                  'limite_entrega' => 'datetime',
                  'cuotas' => 'integer',];
     }
+
+    // Un pedido tiene muchos renglones (detalle_pedidos)
     public function detalles(): HasMany
     {
         return $this->hasMany(DetallePedido::class);
     }
 
-
-
-    
+    // El cliente que hizo el pedido (columna user_id)
        public function usuario(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
-
+    // NUEVO: la zona del delivery (columna zona_id). Vacía si es recojo
     public function zona(): BelongsTo
     {
         return $this->belongsTo(Zona::class);

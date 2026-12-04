@@ -58,6 +58,9 @@
                                         @if ($producto->stock === 0)
                                             <button class="btn btn-light btn-sm" disabled>Sin stock</button>
                                         @else
+
+
+                                                   {{-- Formulario para agregar al carrito --}}
                                             <form method="POST" action="{{ route('carrito.store', $producto) }}" class="m-0">
                                                 @csrf
                                                 <button type="submit" class="btn btn-tl-amarillo btn-sm">

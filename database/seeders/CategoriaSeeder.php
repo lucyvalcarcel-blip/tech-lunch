@@ -19,7 +19,7 @@ class CategoriaSeeder extends Seeder
             ['nombre' => 'Snacks', 'descripcion' => 'Dulces y bocaditos para el break.', 'icono' => 'bi-basket2'],
         ];
 
-        foreach ($categorias as $categoria) {
+        foreach ($categorias as $categoria) {   //carga las categorias en la tabla de categorias
             DB::table('categorias')->insert([
                 'nombre' => $categoria['nombre'],
                 'descripcion' => $categoria['descripcion'],
