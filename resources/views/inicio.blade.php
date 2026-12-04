@@ -72,7 +72,7 @@
                         <div class="tarjeta tarjeta-hover h-100">
                             <div class="producto-img {{ $oferta->producto->categoria->clase_imagen }}">
                                 @if ($oferta->producto->imagen)
-                                    <img src="{{ asset('images/productos/' . $oferta->producto->imagen) }}" alt="{{ $oferta->producto->nombre }}" class="w-100 h-100 object-fit-cover position-relative">
+                                    <img src="{{ $oferta->producto->urlImagen() }}" alt="{{ $oferta->producto->nombre }}" class="w-100 h-100 object-fit-cover position-relative">
                                 @else
                                     <i class="bi {{ $oferta->producto->categoria->icono }}"></i>
                                 @endif
@@ -106,7 +106,7 @@
                     <div class="tarjeta tarjeta-hover h-100">
                         <div class="producto-img {{ $producto->categoria->clase_imagen }}">
                             @if ($producto->imagen)
-                                <img src="{{ asset('images/productos/' . $producto->imagen) }}" alt="{{ $producto->nombre }}" class="w-100 h-100 object-fit-cover position-relative">
+                                <img src="{{ $producto->urlImagen() }}" alt="{{ $producto->nombre }}" class="w-100 h-100 object-fit-cover position-relative">
                             @else
                                 <i class="bi {{ $producto->categoria->icono }}"></i>
                             @endif

@@ -26,7 +26,7 @@
                             <div class="d-flex align-items-center gap-3 p-3 {{ $loop->last ? '' : 'border-bottom' }} flex-wrap">
                                 <div class="producto-img producto-mini {{ $item['producto']->categoria->clase_imagen }}">
                                     @if ($item['producto']->imagen)
-                                        <img src="{{ asset('images/productos/' . $item['producto']->imagen) }}" alt="{{ $item['producto']->nombre }}" class="w-100 h-100 object-fit-cover position-relative">
+                                        <img src="{{ $item['producto']->urlImagen() }}" alt="{{ $item['producto']->nombre }}" class="w-100 h-100 object-fit-cover position-relative">
                                     @else
                                         <i class="bi {{ $item['producto']->categoria->icono }}"></i>
                                     @endif

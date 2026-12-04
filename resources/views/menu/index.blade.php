@@ -30,7 +30,7 @@
                                 <div class="producto-img {{ $categoria->clase_imagen }}">
                                     {{-- (Fabrizio) Foto si tiene; si no, el ícono de la categoría --}}
                                     @if ($producto->imagen)
-                                        <img src="{{ asset('images/productos/' . $producto->imagen) }}" alt="{{ $producto->nombre }}" class="w-100 h-100 object-fit-cover position-relative">
+                                        <img src="{{ $producto->urlImagen() }}" alt="{{ $producto->nombre }}" class="w-100 h-100 object-fit-cover position-relative">
                                     @else
                                         <i class="bi {{ $categoria->icono }}"></i>
                                     @endif
@@ -58,9 +58,7 @@
                                         @if ($producto->stock === 0)
                                             <button class="btn btn-light btn-sm" disabled>Sin stock</button>
                                         @else
-
-
-                                                   {{-- Formulario para agregar al carrito --}}
+                                            {{-- Formulario para agregar al carrito --}}
                                             <form method="POST" action="{{ route('carrito.store', $producto) }}" class="m-0">
                                                 @csrf
                                                 <button type="submit" class="btn btn-tl-amarillo btn-sm">
