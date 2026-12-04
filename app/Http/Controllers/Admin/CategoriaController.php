@@ -90,7 +90,7 @@ class CategoriaController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Categoria $categoria)
+    public function destroy(Categoria $categoria) //
     {
 
             // NO borra la fila: solo la marca como inactiva (eliminación lógica)
@@ -101,3 +101,4 @@ class CategoriaController extends Controller
         ->with('exito', 'Categoría desactivada correctamente.');
     }
 }
+// 

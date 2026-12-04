@@ -36,7 +36,7 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
 
 
     // NUEVO: solo las zonas que se atienden, ordenadas por nombre (para el <select>)
-    $zonas = Zona::activas()->orderBy('nombre')->get();
+    $zonas = Zona::activas()->orderBy('nombre')->get(); // (Lucy) para que el cliente pueda elegir la zona de delivery
 
     // (Gabriel) Cupón: solo para MOSTRAR el descuento antes de pagar.
     // La validación definitiva se repite en store(), al pagar.
@@ -61,14 +61,18 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
     
     public function store(Request $request)
 {
+
+     // ===== 1. VALIDAR =====
     $datos = $request->validate([
         // NUEVO: entrega
                 
             'tipo_entrega'     => 'required|in:recojo,delivery',
+            // Zona: obligatoria SOLO si es delivery, y debe existir en "zonas" Y estar activa
             'zona_id'          => ['required_if:tipo_entrega,delivery', 'nullable',
                                    Rule::exists('zonas', 'id')->where('estado', true)],
             'aula'             => 'required_if:tipo_entrega,delivery|nullable|string|max:50',
             'referencia'       => 'nullable|string|max:100',
+             // Hora: obligatoria SOLO si es delivery, y debe ser una de las claves de HORAS
             'hora'             => ['required_if:tipo_entrega,delivery', 'nullable',
                                    Rule::in(array_keys(Pedido::HORAS))],
             // Pago
@@ -81,12 +85,18 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
             'numero_tarjeta'   => ['required_if:metodo_pago,debito,credito', 'nullable',
                 function ($atributo, $valor, $fallar) {
                     $digitos = preg_replace('/\D/', '', $valor);
+                   // Quita todo lo que no sea número y si no empieza con 4 o 5, o no pasa el algoritmo de Luhn, falla
                     if (! str_starts_with($digitos, '4') && ! str_starts_with($digitos, '5')) {
                         $fallar('Solo aceptamos tarjetas Visa o Mastercard.');
+
+
+                        // se llama cuando no funciona los controller de arriba 
                     } elseif (! $this->luhnValido($valor)) {
                         $fallar('El número de tarjeta no es válido.');
                     }
                 }],
+
+                //revisamos el vencimiento: formato mm/aa y no vencida
             'vencimiento'      => ['required_if:metodo_pago,debito,credito', 'nullable',
                 'regex:/^(0[1-9]|1[0-2])\/\d{2}$/',
                 function ($atributo, $valor, $fallar) {
@@ -108,7 +118,7 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
             'cvv'              => 'CVV',
         ]);
 
-
+   // ===== 2. REVISAR CARRITO =====
     $carrito = session('carrito', []);
     if (empty($carrito)) {
         return redirect()->route('menu');
@@ -117,6 +127,8 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
     // (Ingrid) Se carga la oferta de hoy de cada producto
     $productos = Producto::with('ofertaVigente')->whereIn('id', array_keys($carrito))->get();
 
+
+    // ===== 3. REVISAR STOCK =====
     foreach ($productos as $producto) {
         if ($carrito[$producto->id] > $producto->stock) {
             return back()->withInput()->with('error', 'Ya no hay stock suficiente de ' . $producto->nombre . '.');
@@ -125,21 +137,27 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
 
     // NUEVO: hora, límite y costo según el tipo de entrega
     if ($datos['tipo_entrega'] === 'delivery') {
+          // Hoy + la hora elegida, por ejemplo hoy 13:00
         $horaEntrega   = today()->setTimeFromTimeString($datos['hora']);
         $limite        = $horaEntrega->copy()->addMinutes(Pedido::MINUTOS_LIMITE);
+        // Copia + 10 minutos = hoy 13:10
         $costoDelivery = Pedido::COSTO_DELIVERY;
     } else {
+         // Recojo: sin hora; límite = hoy a las 17:00
         $horaEntrega   = null;
         $limite        = today()->setTimeFromTimeString(Pedido::HORA_CIERRE);
         $costoDelivery = 0;
+         // Si llenó campos de delivery y luego cambió a recojo, se limpian
         $datos['zona_id'] = null;
         $datos['aula'] = null;
         $datos['referencia'] = null;
     }
+    //borra un dato de un arreglo 
     unset($datos['hora']); // "hora" no es una columna: se guarda como hora_entrega
 
 //    preparar los datos de pago 
     // NUEVO: datos del pago
+    // ===== 4. TOTAL (calculado por el servidor) =====
     if (in_array($datos['metodo_pago'], ['debito', 'credito'])) {
         $digitos = preg_replace('/\D/', '', $datos['numero_tarjeta']);
 
@@ -181,6 +199,8 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
     unset($datos['cupon']); // "cupon" no es una columna: se guarda como cupon_id
 
     $total = $subtotal - $descuento + $costoDelivery; // NUEVO: + delivery  (Gabriel) - descuento
+     
+        // ===== 5. GUARDAR TODO O NADA =====
 
     $pedido = DB::transaction(function () use ($datos, $productos, $carrito, $total, $horaEntrega, $limite, $costoDelivery, $cupon, $descuento) {
 
@@ -229,6 +249,7 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
             ->with('error', 'El cupón acaba de ser usado en otro pedido. Intenta sin cupón.');
     }
 
+     // ===== 6 y 7. BORRAR CARRITO Y MOSTRAR TICKET =====
     session()->forget('carrito');
 
     return redirect()->route('pedidos.show', $pedido)
@@ -237,14 +258,15 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
 
 
     // Algoritmo de Luhn: valida que el número de tarjeta sea matemáticamente posible
+
     private function luhnValido(string $numero): bool
-    {
+    {//todo lo que no es digito lo remplaza por nada y se queda solo con los digitos
         $digitos = preg_replace('/\D/', '', $numero);
 
         if (strlen($digitos) !== 16) {
             return false;
         }
-
+//
         $suma = 0;
         foreach (str_split(strrev($digitos)) as $posicion => $digito) {
             $digito = (int) $digito;
@@ -264,6 +286,7 @@ public function create(Request $request)   // (Gabriel) recibe el ?cupon= del bo
 {
     abort_if($pedido->user_id !== auth()->id(), 403);  // 1. revisar: ¿es tu pedido?
 
+    // NUEVO: también la zona (para mostrar "Pabellón B · Aula 204")
     $pedido->load('detalles.producto' , 'zona', 'cupon');   // (Gabriel) + cupon   // 2. buscar datos en la BD
 
     return view('pedidos.show', compact('pedido')); // 3. mandar los datos a la vista

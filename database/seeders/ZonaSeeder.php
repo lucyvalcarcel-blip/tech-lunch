@@ -1,4 +1,5 @@
 <?php
+// 
 // - lucy query builder para la tabla de zonas, para poder hacer un listado de zonas y poder asignarlas a los pedidos, ya que en la tabla de pedidos no se puede poner un campo de texto para la zona, ya que se tiene que seleccionar de un listado de zonas predefinidas.
 namespace Database\Seeders;
 
@@ -34,3 +35,6 @@ class ZonaSeeder extends Seeder
         }
     }
 }
+
+//  evitamos errores de escritura en la entrega y permitimos sacar reportes exactos de pedidos por cada pabellón."
+//

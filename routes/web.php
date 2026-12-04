@@ -49,7 +49,7 @@ Route::middleware(['auth', 'role:administrador'])
     ->name('admin.')
     ->group(function () {
 
-        // CRUD de Categorías (Lucy)
+        // CRUD de Categorías (Lucy) //
         Route::resource('categorias', CategoriaController::class)
             ->except(['show']);  // 1. le quitamos destroy - lucy
 

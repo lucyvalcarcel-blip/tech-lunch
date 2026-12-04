@@ -14,7 +14,7 @@ return new class extends Migration
     {
         Schema::table('pedidos', function (Blueprint $table) {
 
-          // ===== Entrega =====
+          // --- Entrega---- 
         // "recojo" o "delivery". Los pedidos viejos quedan como recojo
         $table->string('tipo_entrega', 10)->default('recojo')->after('celular');
          // Zona del delivery (FK a zonas). Vacía si es recojo

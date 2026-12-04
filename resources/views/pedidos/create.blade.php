@@ -1,11 +1,11 @@
-{{-- ============================================================
+{{-- 
      CONFIRMAR PEDIDO (pedidos/create)
      El cliente elige: 1) tipo de entrega y 2) método de pago.
      A la derecha ve el resumen y confirma.
      Datos que llegan del controlador (PedidoController@create):
        $productos, $carrito, $total, $zonas
        (Gabriel) $cupon, $descuento, $errorCupon
-     ============================================================ --}}
+ --}}
 <x-layout>
     <x-slot:titulo>Confirmar pedido</x-slot>
 
@@ -339,11 +339,11 @@
     </div>
 
     <script>
-        // ============================================================
+        // 
         // JAVASCRIPT DE LA PÁGINA
-        // Solo MUESTRA, OCULTA y CALCULA en pantalla.
+        // Solo muestro, OCULTo y CALCUlo en pantalla.
         // Las validaciones y el total real los hace Laravel (store).
-        // ============================================================
+        // 
 
         // Valores que vienen de PHP (constantes del modelo Pedido)    Blade pasa valores de PHP a JavaScript
         const subtotal = {{ $total }};
@@ -430,3 +430,4 @@
         formatearTarjeta();
     </script>
 </x-layout>
+//
