@@ -20,6 +20,8 @@
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('menu') ? 'active' : '' }}" href="{{ Route::has('menu') ? route('menu') : '#' }}">Menú</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ route('inicio') }}#ofertas">Ofertas</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ Route::has('pedidos.index') ? route('pedidos.index') : '#' }}">Mis pedidos</a></li>
+                <li class="nav-item"><a class="nav-link {{ request()->routeIs('acerca-de') ? 'active' : '' }}" href="{{ route('acerca-de') }}">Nosotros</a></li>
+                <li class="nav-item"><a class="nav-link {{ request()->routeIs('contacto') ? 'active' : '' }}" href="{{ route('contacto') }}">Contacto</a></li>
             </ul>
 
             <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">

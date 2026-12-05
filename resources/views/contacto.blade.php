@@ -16,12 +16,24 @@
             <div class="col-lg-6">
                 <div class="tarjeta p-4 h-100">
                     <h2 class="h5 mb-3">¿Cómo te atendemos?</h2>
-                    <p class="text-gris">Haz tu pedido desde la web y recógelo listo en el cafetín con tu código de pedido.</p>
+                    <p class="text-gris">
+                        Haz tu pedido desde la web y recógelo en el cafetín o recíbelo en tu aula,
+                        siempre con tu código de pedido.
+                    </p>
                     <ul class="text-gris mb-4">
                         <li>Para dudas sobre un pedido, acércate al cafetín con tu <strong>código de pedido</strong>.</li>
+                        <li>Si elegiste delivery, el personal lleva tu pedido a tu aula de 12:00 a 3:00 p. m.</li>
                         <li>Revisa siempre el estado en <strong>Mis pedidos</strong>.</li>
                     </ul>
-                    <a href="{{ Route::has('menu') ? route('menu') : '#' }}" class="btn btn-tl-amarillo"><i class="bi bi-journal-text me-2"></i>Ver menú</a>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{{ route('preguntas') }}" class="btn btn-tl-amarillo">
+                            <i class="bi bi-chat-dots me-2"></i>Preguntas frecuentes
+                        </a>
+                        <a href="{{ route('menu') }}" class="btn btn-outline-primary">
+                            <i class="bi bi-journal-text me-2"></i>Ver menú
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>

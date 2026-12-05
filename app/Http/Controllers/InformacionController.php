@@ -8,6 +8,12 @@ class InformacionController extends Controller
 {
     public function acercaDe(): View
     {
+        $detalles = [
+            ['icono' => 'bi-clock',    'texto' => 'Cero colas en hora punta'],
+            ['icono' => 'bi-upc-scan', 'texto' => 'Código único de recojo'],
+            ['icono' => 'bi-truck',    'texto' => 'Entrega en aula disponible'],
+        ];
+
         $valores = [
             ['icono' => 'bi-lightning-charge', 'titulo' => 'Rapidez', 'texto' => 'Pides desde tu celular y recoges sin hacer cola.'],
             ['icono' => 'bi-phone', 'titulo' => 'Pago fácil', 'texto' => 'Pagas con Yape, Plin o tarjeta y el cafetín valida tu pago.'],
@@ -15,13 +21,13 @@ class InformacionController extends Controller
         ];
 
         $equipo = [
-            'Morales Lecca, Fabrizio',
-            'Silva Silva, Ingrid',
-            'Valcarcel Cabia, Lucy',
-            'Zumaran Palomino, Gabriel',
-        ];
+            ['nombre' => 'Valcarcel Cabia, Lucy',      'iniciales' => 'LV', 'area' => 'Área 1 · Pago y delivery'],
+            ['nombre' => 'Silva Silva, Ingrid',        'iniciales' => 'IS', 'area' => 'Área 2 · Ofertas'],
+            ['nombre' => 'Morales Lecca, Fabrizio',    'iniciales' => 'FM', 'area' => 'Área 3 · Productos'],
+            ['nombre' => 'Zumaran Palomino, Gabriel',  'iniciales' => 'GZ', 'area' => 'Área 4 · Cupones'],
+       ];
 
-        return view('acerca-de', compact('valores', 'equipo'));
+        return view('acerca-de', compact('detalles', 'valores', 'equipo'));
     }
 
     public function preguntas(): View
