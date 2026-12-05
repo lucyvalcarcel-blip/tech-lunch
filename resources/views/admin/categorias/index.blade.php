@@ -55,7 +55,7 @@
                                           onsubmit="return confirm('¿Desactivar esta categoría? Dejará de mostrarse en la tienda.')">
                                           @csrf
 
-                                           {{-- HTML solo envía POST; esto le dice a Laravel que es DELETE --}} paso 3
+                                           {{-- HTML solo envía POST; esto le dice a Laravel que es DELETE --}} 
                                           @method('DELETE')
                                           <button type="submit" class="btn btn-outline-danger btn-icono" title="Desactivar" aria-label="Desactivar">
                                           <i class="bi bi-slash-circle"></i>
