@@ -7,37 +7,13 @@
         <span class="hero-burbuja" style="width:220px;height:220px;bottom:-60px;left:-40px"></span>
         <div class="container">
             <div class="row align-items-center g-5">
-                <div class="col-lg-6">
+                <div class="col-lg-8">
                     <span class="insignia insignia-oferta mb-3"><i class="bi bi-lightning-charge-fill me-1"></i> Nuevo en Tecsup</span>
                     <h1 class="mb-3">Pide tu almuerzo <span>sin hacer cola</span></h1>
                     <p class="lead mb-4">Elige del menú del cafetín, paga con Yape, Plin o tarjeta, y recógelo o recíbelo en tu aula, sin hacer cola.</p>
                     <div class="d-flex flex-wrap gap-3">
                         <a href="{{ Route::has('menu') ? route('menu') : '#' }}" class="btn btn-tl-amarillo btn-lg"><i class="bi bi-journal-text me-2"></i>Ver menú</a>
                         <a href="#como-funciona" class="btn btn-blanco btn-lg">Cómo funciona</a>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="hero-pedido p-4 mx-auto" style="max-width:420px">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <strong class="titulo">Tu pedido</strong>
-                            <span class="insignia estado-preparacion">Confirmado</span>
-                        </div>
-                        <div class="d-flex align-items-center gap-3 mb-3">
-                            <div class="producto-img producto-mini img-almuerzo"><i class="bi bi-egg-fried"></i></div>
-                            <div class="flex-grow-1">
-                                <strong class="d-block">Menú del día</strong>
-                                <small class="text-gris">Sopa + segundo + refresco</small>
-                            </div>
-                            <span class="fw-semibold">x2</span>
-                        </div>
-                        <hr>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div>
-                                <small class="text-gris d-block">Recojo</small>
-                                <strong><i class="bi bi-geo-alt-fill text-azul"></i> Cafetín · TL-0001</strong>
-                            </div>
-                            <span class="precio">S/ 22.00</span>
-                        </div>
                     </div>
                 </div>
             </div>
